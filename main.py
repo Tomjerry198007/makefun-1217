@@ -1,13 +1,14 @@
-# Iced matcha latte recipe in grams.
-import os
+# Kitchen candle recipe, original inspired-by blend.
+from pathlib import Path
 
-recipe = """Iced Matcha Latte (350g glass)
-Ingredients: ceremonial matcha 4g, water 60g at 75C, milk 180g, honey or syrup 12g, ice 120g.
-1. Sift matcha into a bowl, add water, whisk in a fast W motion 20 seconds until glossy with fine foam.
-2. Stir sweetener into the warm matcha until dissolved.
-3. Fill the glass with ice, pour in milk, then pour matcha slowly over the back of a spoon for a green layer.
-Tip: water hotter than 80C makes matcha bitter; 75C keeps it sweet. Ratio 4g matcha to 180g milk tastes rich, not milky."""
+candle = """Mahogany Teakwood-inspired candle (original blend, 200g jar)
+Wax: 170g soy wax. Fragrance 17g total (10% load): mahogany fragrance oil 7g, teakwood oil 5g, dark oak oil 3g, frosted lavender oil 2g. Wick: CD 12 cotton wick, centred with a sticker.
+1. Melt wax in a double boiler to 75C, remove from heat.
+2. At 65C stir in fragrance oils for 2 minutes.
+3. Pour slowly at 57C into the jar, keep wick centred, cool undisturbed 24 hours.
+4. Trim wick to 5mm, cure 7 days before first burn.
+Safety: burn on a heatproof surface, never leave unattended, stop when 10mm wax remains."""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as out:
-    out.write(recipe)
+out = Path("/output/entry.txt")
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(candle, encoding="utf-8")
